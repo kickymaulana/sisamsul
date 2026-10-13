@@ -120,7 +120,9 @@ class TugasProduksiController extends Controller
             $masihAdaYangBelumQC = DepartemenTerlibat::where('formulir_id', $departemen_terlibat->formulir_id)
                 ->join('sub_departemen', 'departemen_terlibat.sub_departemen_id', '=', 'sub_departemen.id')
                 ->where('sub_departemen.urutan', '<', $urutanSekarang)
-                ->where('sub_departemen.departemen_id', '!=', $indukSekarang) // Pakai != untuk integer ID
+                ->when($namaSubSekarang !== 'BONGKAR', function ($query) use ($indukSekarang) {
+                    $query->where('sub_departemen.departemen_id', '!=', $indukSekarang);
+                })
                 ->whereNull('paraf_qc')
                 ->select('sub_departemen.nama')
                 ->first();
