@@ -11,6 +11,7 @@ import {
     IconHierarchy,
     IconBuilding,
     IconGitMerge,
+    IconFileCheck,
     TugasProduksi,
 } from "@tabler/icons-vue";
 
@@ -57,6 +58,11 @@ const canAccessTugasProduksi = computed(() => {
  */
 const canAccessManagerApproval = computed(() => {
     const allowed = ['admin', 'QC Manager', 'Factory Manager'];
+    return userRoles.value.some(role => allowed.includes(role));
+});
+
+const canAccessMonitoringParaf = computed(() => {
+    const allowed = ['admin', 'Quality Control', 'QC Manager', 'Factory Manager', 'General Manager'];
     return userRoles.value.some(role => allowed.includes(role));
 });
 
@@ -108,6 +114,35 @@ const filteredNavMain = computed(() => {
             url: route("paraf.qc.index"),
             icon: IconChecklist,
             root: "TugasProduksi/ParafQc",
+        });
+    }
+
+    if (canAccessMonitoringParaf.value) {
+        menus.push({
+            title: "Monitoring Paraf",
+            icon: IconFileCheck,
+            children: [
+                {
+                    title: "Belum Paraf Sarah",
+                    url: route("monitoring.paraf.sarah"),
+                    root: "monitoring-paraf/sarah",
+                },
+                {
+                    title: "Belum Paraf FQC",
+                    url: route("monitoring.paraf.fqc"),
+                    root: "monitoring-paraf/fqc",
+                },
+                {
+                    title: "Belum Paraf Bu Afrida",
+                    url: route("monitoring.paraf.afrida"),
+                    root: "monitoring-paraf/afrida",
+                },
+                {
+                    title: "Belum Paraf Pak Parinton",
+                    url: route("monitoring.paraf.parinton"),
+                    root: "monitoring-paraf/parinton",
+                },
+            ],
         });
     }
 

@@ -21,6 +21,7 @@ use App\Http\Controllers\Auth\SsoController;
 use App\Http\Controllers\Master\SsoApplicationController;
 use App\Http\Controllers\DaftarPenggunaController;
 use App\Http\Controllers\NotifikasiController;
+use App\Http\Controllers\MonitoringParafController;
 
 
 
@@ -130,6 +131,11 @@ Route::middleware('auth')->group(function () {
 });
 
 Route::middleware('auth', 'role:admin|Quality Control|QC Manager|Factory Manager|General Manager')->group(function () {
+
+    Route::get('monitoring-paraf/sarah', [MonitoringParafController::class, 'fqc'])->name('monitoring.paraf.sarah');
+    Route::get('monitoring-paraf/fqc', [MonitoringParafController::class, 'fqcSpv'])->name('monitoring.paraf.fqc');
+    Route::get('monitoring-paraf/afrida', [MonitoringParafController::class, 'afrida'])->name('monitoring.paraf.afrida');
+    Route::get('monitoring-paraf/parinton', [MonitoringParafController::class, 'parinton'])->name('monitoring.paraf.parinton');
 
     Route::get('persetujuan-manager', [PersetujuanManagerController::class, 'index'])->name('persetujuan.manager.index');
     Route::get('persetujuan-manager/{formulir}', [PersetujuanManagerController::class, 'show'])->name('persetujuan.manager.show');
