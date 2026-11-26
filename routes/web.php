@@ -22,6 +22,7 @@ use App\Http\Controllers\Master\SsoApplicationController;
 use App\Http\Controllers\DaftarPenggunaController;
 use App\Http\Controllers\NotifikasiController;
 use App\Http\Controllers\MonitoringParafController;
+use App\Http\Controllers\MenungguParafSayaController;
 
 
 
@@ -128,6 +129,10 @@ Route::middleware('auth')->group(function () {
     Route::get('notifikasi/index', [NotifikasiController::class, 'index'])->name('notifikasi.index');
     Route::get('notifikasi/{id}/baca', [NotifikasiController::class, 'bacaDanRedirect'])->name('notifikasi.baca');
     Route::post('notifikasi/tandai-semua-dibaca', [NotifikasiController::class, 'tandai_semua_dibaca'])->name('notifikasi.tandai-semua-dibaca');
+});
+
+Route::middleware('auth', 'role:Supervisor')->group(function () {
+    Route::get('menunggu-paraf-saya', [MenungguParafSayaController::class, 'index'])->name('menunggu.paraf.saya.index');
 });
 
 Route::middleware('auth', 'role:admin|Quality Control|QC Manager|Factory Manager|General Manager')->group(function () {

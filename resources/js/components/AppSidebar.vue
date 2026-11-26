@@ -66,6 +66,8 @@ const canAccessMonitoringParaf = computed(() => {
     return userRoles.value.some(role => allowed.includes(role));
 });
 
+const canAccessMenungguParafSaya = computed(() => userRoles.value.includes('Supervisor'));
+
 /**
  * Menu Navigasi Utama
  */
@@ -114,6 +116,15 @@ const filteredNavMain = computed(() => {
             url: route("paraf.qc.index"),
             icon: IconChecklist,
             root: "TugasProduksi/ParafQc",
+        });
+    }
+
+    if (canAccessMenungguParafSaya.value) {
+        menus.push({
+            title: "Menunggu Paraf Saya",
+            url: route("menunggu.paraf.saya.index"),
+            icon: IconFileCheck,
+            root: "MenungguParafSaya",
         });
     }
 
