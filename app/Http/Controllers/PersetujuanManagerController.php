@@ -168,6 +168,10 @@ class PersetujuanManagerController extends Controller
 
     private function kirimWhatsApp($target, $pesan)
     {
+        if (!config('services.wa_gateway.enabled')) {
+            return null;
+        }
+
         return Http::withoutVerifying()
             ->withBasicAuth(config('services.wa_gateway.username'), config('services.wa_gateway.password'))
             ->withHeaders(['X-Device-Id' => config('services.wa_gateway.device_id')])

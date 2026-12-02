@@ -43,6 +43,7 @@ return [
     ],
 
     'wa_gateway' => [
+        'enabled'   => filter_var(env('WHATSAPP_NOTIFIKASI', false), FILTER_VALIDATE_BOOLEAN),
         'username'  => env('WA_GATEWAY_USERNAME'),
         'password'  => env('WA_GATEWAY_PASSWORD'),
         'device_id' => env('WA_GATEWAY_DEVICE_ID'),
