@@ -23,7 +23,8 @@ return Application::configure(basePath: dirname(__DIR__))
             HandleInertiaRequests::class,
         ]);
 
-        if (app()->isProduction()) {
+
+        if (env('APP_ENV') === 'production') {
             URL::forceScheme('https');
             $middleware->trustProxies(at: '*');
         }
