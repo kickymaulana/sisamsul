@@ -21,6 +21,11 @@ return Application::configure(basePath: dirname(__DIR__))
             EnsureFactoryContext::class,
             HandleInertiaRequests::class,
         ]);
+
+        if (app()->isProduction()) {
+            URL::forceScheme('https');
+            $middleware->trustProxies(at: '*');
+        }
         $middleware->prependToPriorityList(
             SubstituteBindings::class,
             EnsureFactoryContext::class,
