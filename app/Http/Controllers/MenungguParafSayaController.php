@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\DepartemenTerlibat;
+use App\Models\FactoryAssignment;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
 use Inertia\Response;
@@ -17,8 +18,19 @@ class MenungguParafSayaController extends Controller
             ->join('samples', 'formulirs.sampel_id', '=', 'samples.id')
             ->select('departemen_terlibat.*')
             ->where('formulirs.status', 'Proses')
-            ->where('departemen_terlibat.sub_departemen_id', 11)
-            ->where('sub_departemen.departemen_id', $request->user()->departemen_id)
+            ->where('sub_departemen.code', 'FQC')
+            ->whereExists(function ($query) use ($request) {
+                $query->selectRaw('1')->from('factory_user')
+                    ->whereColumn('factory_user.factory_id', 'departemen_terlibat.factory_id')
+                    ->whereColumn('factory_user.departemen_id', 'sub_departemen.departemen_id')
+                    ->where('factory_user.user_id', $request->user()->id);
+            })
+            ->whereExists(function ($query) use ($request) {
+                $query->selectRaw('1')->from((new FactoryAssignment)->getTable())
+                    ->whereColumn('factory_assignments.factory_id', 'departemen_terlibat.factory_id')
+                    ->where('factory_assignments.responsibility', 'fqc_spv')
+                    ->where('factory_assignments.user_id', $request->user()->id);
+            })
             ->whereNotNull('departemen_terlibat.tanggal_diterima')
             ->whereNotNull('departemen_terlibat.paraf_qc')
             ->whereNull('departemen_terlibat.paraf_spv')
@@ -31,6 +43,7 @@ class MenungguParafSayaController extends Controller
             })
             ->with([
                 'formulir.sampel:id,kode_sample,customer,model',
+                'formulir.factory:id,code,name',
                 'qcUser:id,name',
             ])
             ->orderByDesc('departemen_terlibat.tanggal_diterima')

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import AuthenticatedLayout from "@/Layouts/AuthenticatedLayout.vue";
-import { Head, Link, useForm } from "@inertiajs/vue3";
+import { Head, Link, useForm, usePage } from "@inertiajs/vue3";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -20,7 +20,10 @@ import {
 
 defineOptions({ layout: AuthenticatedLayout });
 
+const page = usePage();
+const factories = (page.props.factories ?? []) as Array<{ id: number; code: string; name: string }>;
 const form = useForm({
+    factory_id: page.props.factory_context ?? (factories.length === 1 ? factories[0].id : ''),
     kode_sample: "",
     diajukan_oleh: "",
     kepada: "",
@@ -68,6 +71,12 @@ const submit = () => {
                 </CardHeader>
                 <CardContent>
                     <form @submit.prevent="submit" class="space-y-6">
+                        <Label for="sample-factory">Pabrik</Label>
+                        <select id="sample-factory" v-model="form.factory_id" required class="rounded border p-2">
+                            <option value="" disabled>Pilih pabrik</option>
+                            <option v-for="factory in factories" :key="factory.id" :value="factory.id">{{ factory.code }} — {{ factory.name }}</option>
+                        </select>
+                        <p v-if="form.errors.factory_id" class="text-destructive">{{ form.errors.factory_id }}</p>
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                             <div class="grid gap-2">
                                 <Label for="kode_sample">Kode Sample</Label>

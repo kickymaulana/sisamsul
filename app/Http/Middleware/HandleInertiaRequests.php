@@ -2,6 +2,8 @@
 
 namespace App\Http\Middleware;
 
+use App\Models\Factory;
+use App\Models\FactoryAccess;
 use Illuminate\Http\Request;
 use Inertia\Middleware;
 
@@ -41,9 +43,13 @@ class HandleInertiaRequests extends Middleware
                 'user' => $request->user(),
                 'roles' => $request->user() ? $request->user()->getRoleNames() : [],
                 'unreadNotificationsCount' => $request->user()
-                ? $request->user()->unreadNotifications()->count()
+                ? FactoryAccess::scopeNotifications($request->user()->unreadNotifications())->count()
                 : 0,
             ],
+            'factories' => fn () => ! $request->user() ? [] : ($request->user()->hasRole('admin')
+                ? Factory::all(['id', 'code', 'name'])
+                : $request->user()->factories()->get(['factories.id', 'code', 'name'])),
+            'factory_context' => fn () => $request->session()->get('factory_id'),
             'flash' => [
                 'success' => $request->session()->get('success'),
                 'error' => $request->session()->get('error'),

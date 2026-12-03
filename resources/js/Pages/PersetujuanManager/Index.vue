@@ -31,6 +31,7 @@ const props = defineProps<{
     list_persetujuan: {
         data: Array<{
             id: number;
+            factory: { id: number; code: string; name: string };
             sampel: {
                 kode_sample: string;
                 customer: string;
@@ -147,11 +148,12 @@ const cleanLabel = (label: string) => {
                     <Table>
                         <TableHeader>
                             <TableRow class="bg-muted/50 whitespace-nowrap">
+                                <TableHead>Pabrik</TableHead>
                                 <TableHead>Sampel / Customer</TableHead>
                                 <TableHead>Size / Run</TableHead>
                                 <TableHead>Tgl Permintaan / Model</TableHead>
-                                <TableHead class="text-center">Dina</TableHead>
-                                <TableHead class="text-center">Sarah</TableHead>
+                                <TableHead class="text-center">Supervisor FQC</TableHead>
+                                <TableHead class="text-center">QC</TableHead>
                                 <TableHead class="text-center"
                                     >Status</TableHead
                                 >
@@ -163,7 +165,7 @@ const cleanLabel = (label: string) => {
                         <TableBody>
                             <TableRow v-if="list_persetujuan.data.length === 0">
                                 <TableCell
-                                    colspan="7"
+                                    colspan="10"
                                     class="h-24 text-center text-muted-foreground italic"
                                 >
                                     Tidak ada data persetujuan ditemukan.
@@ -175,6 +177,9 @@ const cleanLabel = (label: string) => {
                                 :key="form.id"
                                 class="whitespace-nowrap"
                             >
+                                <TableCell>
+                                    <Badge variant="outline">{{ form.factory.code }}</Badge>
+                                </TableCell>
                                 <TableCell>
                                     <div class="font-bold text-primary">
                                         {{ form.sampel.kode_sample }}

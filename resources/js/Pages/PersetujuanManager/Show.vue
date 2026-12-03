@@ -141,6 +141,10 @@ const canParafPemeriksa = () =>
                         class="grid grid-cols-2 gap-x-10 gap-y-1 text-[10px] mb-8 border-b-2 border-slate-100 pb-4 italic font-medium uppercase"
                     >
                         <div class="flex justify-between">
+                            <span class="w-24 text-slate-500 font-bold">Pabrik</span>:
+                            <span class="flex-1 font-black px-2">{{ formulir.factory.code }} — {{ formulir.factory.name }}</span>
+                        </div>
+                        <div class="flex justify-between">
                             <span class="w-24 text-slate-500 font-bold"
                                 >Kode Sample</span
                             >:

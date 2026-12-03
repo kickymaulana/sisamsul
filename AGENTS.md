@@ -41,14 +41,24 @@ Relasi `qcUser()` / `spvUser()` — method name differs from DB column (`paraf_q
 Route middleware: `role:admin|Quality Control` etc. via spatie `RoleMiddleware`.
 
 ## Workflow
-1. **Sample** created → **Formulir** created (if `running_ke > 1`, auto-duplicate `departemen_terlibat` from previous run, reset `actual`, `tanggal_diterima`, `paraf_*`)
-2. Status `Proses` triggers WA + in-app notification to first department's users
-3. **Operator** clicks "terima" (validates: previous steps must be accepted + QC-parafed, except Glaze)
-4. SPV **paraf** → routes to QC or QC Manager depending on user ID
-5. QC **paraf** via `DepartemenTerlibatController::parafQc`
-6. FQC (`sub_departemen_id = 11`): paraf_spv blocked until paraf_qc done
-7. Manager **pemeriksa** + **penyetuju** via `PersetujuanManagerController`
-8. **PDF** generated via `PdfController` (dompdf blade template)
+1. Sarah creates a **Sample**, then creates a **Formulir** based on that sample.
+2. Sarah edits the formulir and selects the involved departments, then changes status from `Draft` to `Proses`.
+3. Users in each involved department log in, accept their pending task in sequence, enter actual results, and sign the formulir after completing their work.
+4. For the next department to accept a task, Sarah must apply QC paraf through the **Paraf QC** menu when the workflow requires it.
+5. **QS / Susun** and **Oven** accept tasks sequentially and do not require Sarah's QC paraf between those two stages. **Bongkar** can accept only after Sarah has QC-parafed the preceding required process.
+6. **FQC** can accept only after Sarah has QC-parafed the preceding required process.
+7. After FQC data is entered, Sarah must apply QC paraf before FQC can receive its next paraf. Once Sarah has parafed, FQC applies its supervisor paraf through **Menunggu Paraf Saya**.
+8. After FQC parafs are complete, Bu Afrida opens **Persetujuan Manager** and selects **PARAF QC MANAGER**.
+9. Pak Parinton then opens **Persetujuan Manager** and selects **Setujui Dokumen**.
+10. After Pak Parinton approves, formulir status becomes `Selesai`.
+11. Special acceptance/paraf rules for QS / Susun, Oven, Bongkar, and FQC must be preserved. Confirm with the user before changing workflow rules.
+12. If `running_ke > 1`, `departemen_terlibat` is duplicated from the previous run; reset `actual`, `tanggal_diterima`, and `paraf_*` as implemented.
+13. Changing the workflow or its hard-coded assignee routing requires explicit confirmation; do not infer new factory or role mappings.
+
+## WhatsApp Notification Toggle
+- `WHATSAPP_NOTIFIKASI=true` enables WhatsApp notifications; `false` disables WhatsApp sends.
+- Local testing must use `WHATSAPP_NOTIFIKASI=false`; in-app notifications remain enabled.
+- Keep the production server's WhatsApp configuration and API untouched. Verify production explicitly sets `WHATSAPP_NOTIFIKASI=true` before deploying code with this toggle.
 
 ## WA Gateway
 Reused `kirimWhatsApp()` private method in 4 controllers. Uses `Http::withoutVerifying()`.

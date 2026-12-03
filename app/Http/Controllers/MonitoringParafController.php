@@ -33,22 +33,23 @@ class MonitoringParafController extends Controller
     {
         $query = Formulir::query()
             ->with([
+                'factory:id,code,name',
                 'sampel:id,kode_sample,customer,model',
                 'departemen_terlibat' => function ($query) {
-                    $query->where('sub_departemen_id', 11)
+                    $query->whereHas('sub_departemen', fn ($sub) => $sub->where('code', 'FQC'))
                         ->with(['qcUser:id,name', 'spvUser:id,name']);
                 },
             ])
             ->when($stage === 'sarah', function ($query) {
                 $query->whereHas('departemen_terlibat', function ($query) {
-                    $query->where('sub_departemen_id', 11)
+                    $query->whereHas('sub_departemen', fn ($sub) => $sub->where('code', 'FQC'))
                         ->whereNotNull('paraf_spv')
                         ->whereNull('paraf_qc');
                 });
             })
             ->when($stage === 'fqc_spv', function ($query) {
                 $query->whereHas('departemen_terlibat', function ($query) {
-                    $query->where('sub_departemen_id', 11)
+                    $query->whereHas('sub_departemen', fn ($sub) => $sub->where('code', 'FQC'))
                         ->whereNotNull('paraf_qc')
                         ->whereNull('paraf_spv');
                 });
@@ -56,7 +57,7 @@ class MonitoringParafController extends Controller
             ->when($stage === 'afrida', function ($query) {
                 $query->whereNull('diperiksa_oleh')
                     ->whereHas('departemen_terlibat', function ($query) {
-                        $query->where('sub_departemen_id', 11)
+                        $query->whereHas('sub_departemen', fn ($sub) => $sub->where('code', 'FQC'))
                             ->whereNotNull('paraf_qc')
                             ->whereNotNull('paraf_spv');
                     });
@@ -83,6 +84,7 @@ class MonitoringParafController extends Controller
 
             return [
                 'id' => $formulir->id,
+                'factory' => $formulir->factory,
                 'sampel' => $formulir->sampel,
                 'size' => $formulir->size,
                 'qty_sampel_kirim' => $formulir->qty_sampel_kirim,

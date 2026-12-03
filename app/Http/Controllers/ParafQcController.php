@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\DepartemenTerlibat;
+use App\Models\FactoryAccess;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
 
@@ -14,6 +15,11 @@ class ParafQcController extends Controller
         $isAdmin = $request->user()->hasRole('admin');
 
         $tugasList = DepartemenTerlibat::query()
+            ->when(! $isAdmin, function ($query) {
+                $query->whereIn('departemen_terlibat.factory_id', auth()->user()->factoryAssignments()
+                    ->where('responsibility', 'qc')
+                    ->select('factory_id'));
+            })
             ->join('sub_departemen', 'departemen_terlibat.sub_departemen_id', '=', 'sub_departemen.id')
             ->join('formulirs', 'departemen_terlibat.formulir_id', '=', 'formulirs.id')
             ->join('samples', 'formulirs.sampel_id', '=', 'samples.id')
@@ -33,7 +39,7 @@ class ParafQcController extends Controller
             ->when($request->search, function ($query, $search) {
                 $query->where('samples.kode_sample', 'like', "%{$search}%");
             })
-            ->with(['formulir.sampel', 'sub_departemen.departemen', 'qcUser', 'spvUser'])
+            ->with(['formulir.sampel', 'formulir.factory:id,code,name', 'sub_departemen.departemen', 'qcUser', 'spvUser'])
             ->orderBy('departemen_terlibat.formulir_id')
             ->orderBy('sub_departemen.urutan')
             ->paginate(10)

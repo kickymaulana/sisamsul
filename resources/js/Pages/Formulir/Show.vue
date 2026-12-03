@@ -52,6 +52,7 @@ defineOptions({ layout: AuthenticatedLayout });
 const props = defineProps<{
     formulir: {
         id: number;
+        factory: { id: number; code: string; name: string };
         sampel: {
             id: number;
             kode_sample: string;
@@ -161,7 +162,7 @@ const getStatusBadge = (status: string) => {
                     <IconInfoCircle class="size-5 text-primary" />
                 </div>
                 <div>
-                    <CardTitle class="text-lg font-black uppercase tracking-tight">Formulir #{{ formulir.id }}</CardTitle>
+                    <CardTitle class="text-lg font-black uppercase tracking-tight flex items-center gap-2">Formulir #{{ formulir.id }} <Badge variant="outline">{{ formulir.factory.code }}</Badge></CardTitle>
                     <CardDescription class="text-xs">Informasi Lengkap Pengajuan Sampel</CardDescription>
                 </div>
             </CardHeader>

@@ -1,5 +1,21 @@
 # 2 — TECH SPEC: SISAMSUL
 
+## Kesepakatan multi-pabrik (2 Desember 2026)
+
+- Master pabrik skalabel; awal DALU1 dan DALU2. Migrasi menambah factory_id ke enam tabel lama tanpa mengganti ID.
+- Departemen MOULD (WORKING MOULD dan GLAZE) serta MOULD DESIGN merupakan master bersama dengan factory_id NULL. Data transaksi selalu mempunyai pabrik. QC tetap departemen DALU1; Sarah dan Marzuki mendapat keanggotaan DALU2 tanpa menyalin departemen.
+- Keanggotaan factory_user menyimpan departemen per pabrik. Tanggung jawab factory_assignments terpisah dari peran; hanya admin mengelolanya. Admin tidak dapat menerima tugas atau paraf, termasuk ketika mempunyai peran operasional.
+- Verifikasi DB baca-saja: Afrida Hanum #2, Parinton Silaen #3, Marzuki Ilham #4, Sarah halawa #5, Dina #32. Migrasi hanya memasang penugasan jika ID DAN nama tepat cocok. Tidak membuat akun.
+- DALU2: QC Sarah/Marzuki yang terverifikasi. Supervisor FQC Dina Anggriani, QC Manager Teguh, dan Factory Manager Yohanes belum dipetakan ke akun; admin wajib memilih akun nyata. Nama bukan dasar aktivasi otomatis.
+- Alur penerimaan, QS/Susun–Oven satu induk tanpa QC di antaranya, Bongkar memerlukan QC seluruh proses terdahulu, dan FQC QC-sebelum-SPV tetap dipertahankan. Identitas tahap FQC memakai code, bukan ID master/user.
+- Kode sampel unik per pabrik. Formulir mengikuti pabrik sampel; sub-departemen harus melayani pabrik yang sama atau master bersama.
+- Pengguna bersama hanya mengakses pabrik keanggotaannya. Admin menggunakan konteks terpilih; mutasi memerlukan X-Factory-Id agar tab lama ditolak.
+- Target perubahan pabrik sampel hanya sebelum formulir terkait pernah Proses. Implementasi sementara lebih ketat: seluruh perubahan pabrik ditolak, termasuk Draft. Pelonggaran dengan propagasi transaksional masih perlu dikerjakan.
+- PDF wajib autentikasi dan cakupan pabrik. Lookup login/SSO tidak diberi global scope pengguna.
+- Pengujian memakai SQLite :memory:, HTTP palsu, dan WHATSAPP_NOTIFIKASI=false. DB impor lokal tidak dimigrasikan. Server/API produksi tidak disentuh; deployment wajib memastikan WHATSAPP_NOTIFIKASI=true secara eksplisit.
+- Status: fondasi sudah ditulis, fitur belum siap deployment. Daftar celah dan verifikasi ada di 3-TASKS.md.
+
+
 ## 1. Tech Stack
 | Layer | Teknologi |
 |-------|-----------|

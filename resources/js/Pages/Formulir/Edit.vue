@@ -44,6 +44,7 @@ defineOptions({ layout: AuthenticatedLayout });
 const props = defineProps<{
     formulir: {
         id: number;
+        factory: { id: number; code: string; name: string };
         sampel_id: number;
         size: string;
         qty_sampel_kirim: number;
@@ -51,7 +52,12 @@ const props = defineProps<{
         tanggal_permintaan: string;
         status: string;
     };
-    list_samples: Array<{ id: number; kode_sample: string; customer: string }>;
+    list_samples: Array<{
+        id: number;
+        kode_sample: string;
+        customer: string;
+        factory: { id: number; code: string; name: string };
+    }>;
     filters: {
         page: string | number;
         search: string;
@@ -118,9 +124,8 @@ const deleteFormulir = () => {
                         >
                         <CardDescription class="text-sm">
                             Perbarui rincian permintaan untuk ID:
-                            <span class="text-foreground font-semibold"
-                                >#{{ formulir.id }}</span
-                            >
+                            <span class="text-foreground font-semibold">#{{ formulir.id }}</span>
+                            <span class="ml-2 rounded border px-2 py-0.5 text-xs font-semibold">{{ formulir.factory.code }} — {{ formulir.factory.name }}</span>
                         </CardDescription>
                     </div>
 
@@ -173,7 +178,7 @@ const deleteFormulir = () => {
                                     :key="s.id"
                                     :value="s.id"
                                 >
-                                    {{ s.kode_sample }} - {{ s.customer }}
+                                    [{{ s.factory.code }}] {{ s.kode_sample }} - {{ s.customer }}
                                 </option>
                             </select>
                             <p

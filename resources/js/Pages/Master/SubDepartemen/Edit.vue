@@ -46,6 +46,7 @@ const props = defineProps<{
     sub: {
         id: number;
         nama: string;
+        factory_id: number | null;
         departemen_id: number;
         urutan: number; // Tambahkan prop urutan
     };
@@ -64,6 +65,7 @@ const form = useForm({
 });
 
 const submit = () => {
+    if (props.sub.factory_id === null && !window.confirm("Data bersama: perubahan berlaku untuk kedua pabrik. Simpan perubahan?")) return;
     form.put(route("sub.departemens.update", props.sub.id), {
         preserveScroll: true,
     });
@@ -279,7 +281,8 @@ const deleteSub = () => {
                 <AlertDialogDescription>
                     Apakah Anda yakin ingin menghapus sub departemen
                     <strong>{{ sub.nama }}</strong
-                    >? Tindakan ini tidak dapat dibatalkan.
+                    >? Subdepartemen yang memiliki riwayat formulir tidak dapat dihapus.
+                    <span v-if="sub.factory_id === null">Data bersama: penghapusan berlaku untuk kedua pabrik.</span>
                 </AlertDialogDescription>
             </AlertDialogHeader>
             <AlertDialogFooter>

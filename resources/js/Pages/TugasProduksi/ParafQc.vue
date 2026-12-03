@@ -53,8 +53,8 @@ const cleanLabel = (label: string) => label.includes("Previous") ? "Sebelumnya" 
             <CardContent>
                 <div class="mb-4 flex gap-2">
                     <Button :variant="tab === 'menunggu' ? 'default' : 'outline'" @click="load('menunggu')">Menunggu Paraf Saya</Button>
-                    <Button :variant="tab === 'afrida' ? 'default' : 'outline'" @click="load('afrida')">Sudah Diperiksa Bu Afrida</Button>
-                    <Button :variant="tab === 'parinton' ? 'default' : 'outline'" @click="load('parinton')">Sudah Disetujui Pak Parinton</Button>
+                    <Button :variant="tab === 'afrida' ? 'default' : 'outline'" @click="load('afrida')">Sudah Diparaf QC Manager</Button>
+                    <Button :variant="tab === 'parinton' ? 'default' : 'outline'" @click="load('parinton')">Sudah Disetujui Factory Manager</Button>
                 </div>
                 <div class="overflow-x-auto rounded-md border">
                     <table class="w-full text-sm">
@@ -62,6 +62,7 @@ const cleanLabel = (label: string) => label.includes("Previous") ? "Sebelumnya" 
                             <tr class="border-b">
                                 <th class="h-10 px-4 text-left font-bold">Departemen</th>
                                 <th class="h-10 px-4 text-left font-bold">Sub</th>
+                                <th class="h-10 px-4 text-left font-bold">Pabrik</th>
                                 <th class="h-10 px-4 text-left font-bold">Kode Sample</th>
                                 <th class="h-10 px-4 text-left font-bold">Customer</th>
                                 <th class="h-10 px-4 text-left font-bold">Model</th>
@@ -75,6 +76,7 @@ const cleanLabel = (label: string) => label.includes("Previous") ? "Sebelumnya" 
                             <tr v-for="tugas in tugas_list.data" :key="tugas.id" class="border-b whitespace-nowrap hover:bg-muted/30">
                                 <td class="px-4 py-3">{{ tugas.sub_departemen?.departemen?.nama }}</td>
                                 <td class="px-4 py-3"><Badge variant="outline">{{ tugas.sub_departemen?.nama }}</Badge></td>
+                                <td class="px-4 py-3"><Badge variant="outline">{{ tugas.formulir?.factory?.code }}</Badge></td>
                                 <td class="px-4 py-3 font-mono font-bold text-primary">{{ tugas.formulir?.sampel?.kode_sample }}</td>
                                 <td class="px-4 py-3">{{ tugas.formulir?.sampel?.customer }}</td>
                                 <td class="px-4 py-3">{{ tugas.formulir?.sampel?.model }}</td>

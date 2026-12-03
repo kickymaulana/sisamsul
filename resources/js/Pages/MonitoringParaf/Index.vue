@@ -15,6 +15,7 @@ const props = defineProps<{
     list_formulir: {
         data: Array<{
             id: number;
+            factory: { id: number; code: string; name: string };
             sampel: { kode_sample: string; customer: string; model: string };
             size: string;
             qty_sampel_kirim: number;
@@ -109,6 +110,7 @@ const cleanLabel = (label: string) => {
                         <TableHeader>
                             <TableRow class="bg-muted/50 hover:bg-muted/50">
                                 <TableHead>Status</TableHead>
+                                <TableHead>Pabrik</TableHead>
                                 <TableHead>Kode Sample</TableHead>
                                 <TableHead>Model</TableHead>
                                 <TableHead>Customer</TableHead>
@@ -121,7 +123,7 @@ const cleanLabel = (label: string) => {
                         </TableHeader>
                         <TableBody>
                             <TableRow v-if="list_formulir.data.length === 0">
-                                <TableCell colspan="9" class="h-24 text-center italic text-muted-foreground">
+                                <TableCell colspan="10" class="h-24 text-center italic text-muted-foreground">
                                     Tidak ada formulir yang belum diparaf.
                                 </TableCell>
                             </TableRow>
@@ -131,6 +133,7 @@ const cleanLabel = (label: string) => {
                                         {{ item.status }}
                                     </Badge>
                                 </TableCell>
+                                <TableCell><Badge variant="outline">{{ item.factory.code }}</Badge></TableCell>
                                 <TableCell class="font-mono text-xs font-bold text-primary">{{ item.sampel.kode_sample }}</TableCell>
                                 <TableCell class="font-mono text-xs font-bold text-primary">{{ item.sampel.model }}</TableCell>
                                 <TableCell class="font-medium">{{ item.sampel.customer }}</TableCell>
@@ -145,7 +148,7 @@ const cleanLabel = (label: string) => {
                                 <TableCell class="text-sm">{{ formatDate(item.tanggal_permintaan) }}</TableCell>
                                 <TableCell class="text-right">
                                     <Button variant="ghost" size="icon" as-child class="size-8">
-                                        <Link :href="route('formulirs.show', item.id)">
+                                        <Link :href="route('persetujuan.manager.show', item.id)">
                                             <IconEye class="size-4 text-primary" />
                                         </Link>
                                     </Button>

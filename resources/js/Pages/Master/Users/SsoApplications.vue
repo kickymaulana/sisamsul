@@ -12,12 +12,13 @@ defineOptions({ layout: AuthenticatedLayout });
 type Application = { id: number; nik: string; name: string; email: string };
 defineProps<{
     applications: { data: Application[]; prev_page_url: string | null; next_page_url: string | null };
-    departemens: { id: number; nama: string }[];
+    departemens: { id: number; nama: string; factory_id: number | null }[];
+    factories: { id: number; code: string; name: string }[];
     roles: string[];
 }>();
 
 const selected = ref<number | null>(null);
-const form = useForm({ nik: "", name: "", email: "", whatsapp: "", departemen_id: "", roles: [] as string[] });
+const form = useForm({ nik: "", name: "", email: "", whatsapp: "", factory_id: "", departemen_id: "", roles: [] as string[] });
 const select = (application: Application) => {
     form.reset();
     form.clearErrors();
@@ -59,10 +60,17 @@ const submit = () => {
                     <div class="grid gap-2"><Label for="email">Email</Label><Input id="email" v-model="form.email" type="email" required maxlength="255" /></div>
                     <div class="grid gap-2"><Label for="whatsapp">WhatsApp (628…)</Label><Input id="whatsapp" v-model="form.whatsapp" required pattern="628[0-9]{7,12}" /></div>
                     <div class="grid gap-2">
+                        <Label for="factory">Pabrik</Label>
+                        <select id="factory" v-model="form.factory_id" required class="h-10 rounded-md border border-input bg-background px-3" @change="form.departemen_id = ''">
+                            <option disabled value="">Pilih pabrik</option>
+                            <option v-for="factory in factories" :key="factory.id" :value="factory.id">{{ factory.code }} — {{ factory.name }}</option>
+                        </select>
+                    </div>
+                    <div class="grid gap-2">
                         <Label for="departemen">Departemen</Label>
                         <select id="departemen" v-model="form.departemen_id" required class="h-10 rounded-md border border-input bg-background px-3">
                             <option disabled value="">Pilih departemen</option>
-                            <option v-for="departemen in departemens" :key="departemen.id" :value="departemen.id">{{ departemen.nama }}</option>
+                            <option v-for="departemen in departemens.filter(item => item.factory_id === null || item.factory_id === Number(form.factory_id))" :key="departemen.id" :value="departemen.id">{{ departemen.nama }}</option>
                         </select>
                     </div>
                     <fieldset class="grid gap-2">

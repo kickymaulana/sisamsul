@@ -40,12 +40,13 @@ const props = defineProps<{
     data: Array<{
       id: string
       type: string
-      data: {
-        pesan: string
-        nomor_sampel: string
-        url: string
-      }
-      read_at: string | null
+       data: {
+         pesan: string
+         nomor_sampel: string
+         url: string
+       }
+       factory: { code: string; name: string } | null
+       read_at: string | null
       created_at: string
     }>
     links: Array<{
@@ -162,6 +163,7 @@ const markAllAsRead = () => {
             <TableHeader>
               <TableRow class="bg-muted/50">
                 <TableHead class="w-[100px]">Status</TableHead>
+                <TableHead>Pabrik</TableHead>
                 <TableHead>Pesan</TableHead>
                 <TableHead>Tanggal Masuk</TableHead>
                 <TableHead class="text-right">Buka</TableHead>
@@ -179,7 +181,6 @@ const markAllAsRead = () => {
                 :key="item.id"
                 :class="{ 'bg-primary/5 hover:bg-primary/10 font-medium': !item.read_at }"
               >
-                <!-- Status Belum/Sudah Dibaca -->
                 <TableCell>
                   <span
                     if="!item.read_at"
@@ -192,7 +193,10 @@ const markAllAsRead = () => {
                   </span>
                 </TableCell>
 
-                <!-- Pesan Notifikasi -->
+                <TableCell>
+                  {{ item.factory ? `${item.factory.code} — ${item.factory.name}` : 'Riwayat lama' }}
+                </TableCell>
+
                 <TableCell>{{ item.data.pesan }}</TableCell>
 
                 <!-- Waktu Terbuat -->

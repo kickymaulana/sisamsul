@@ -2,10 +2,10 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Table;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 #[Table('formulirs')]
 #[Fillable([
@@ -16,10 +16,11 @@ use Illuminate\Database\Eloquent\Attributes\Table;
     'tanggal_permintaan',
     'status',
     'diperiksa_oleh',
-    'disetujui_oleh'
+    'disetujui_oleh',
 ])]
 class Formulir extends Model
 {
+    use BelongsToFactory;
 
     public function pemeriksa(): BelongsTo
     {
@@ -33,12 +34,11 @@ class Formulir extends Model
 
     public function sampel()
     {
-        return $this->belongsTo(Sample::class, 'sampel_id', 'id');
+        return $this->belongsTo(Sample::class, 'sampel_id');
     }
 
     public function departemen_terlibat()
     {
         return $this->hasMany(DepartemenTerlibat::class, 'formulir_id', 'id');
     }
-
 }

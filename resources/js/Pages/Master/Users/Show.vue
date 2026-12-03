@@ -126,20 +126,19 @@ const formatDate = (dateString: string) => {
                                         class="w-full"
                                     >
                                         <IconTrash class="mr-2 size-4" />
-                                        Hapus User
+                                        Hapus Akses Pabrik
                                     </Button>
                                 </AlertDialogTrigger>
                                 <AlertDialogContent>
                                     <AlertDialogHeader>
                                         <AlertDialogTitle
-                                            >Hapus Akun
+                                            >Hapus Akses Pabrik
                                             Pengguna?</AlertDialogTitle
                                         >
                                         <AlertDialogDescription>
-                                            Tindakan ini permanen. Akun
+                                            Akses dan penugasan
                                             <strong>{{ user.name }}</strong>
-                                            akan dihapus selamanya dari sistem
-                                            Sisamcus.
+                                            pada pabrik terpilih akan dihapus. Akun, akses pabrik lain, dan riwayat tanda tangan tetap tersimpan.
                                         </AlertDialogDescription>
                                     </AlertDialogHeader>
                                     <AlertDialogFooter>

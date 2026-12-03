@@ -29,6 +29,7 @@ const props = defineProps<{
     };
     recentSamples: Array<{
         code: string;
+        factory: string | null;
         customer: string;
         status: string;
         date: string | null;
@@ -40,8 +41,8 @@ const cards = [
     { label: "Sedang Diproses", value: props.stats.processing, icon: IconClock, href: route("formulirs.index"), color: "text-orange-600", bg: "bg-orange-50" },
     { label: "Tugas Belum Diterima", value: props.stats.pendingTasks, icon: IconClipboardX, href: route("belum.diterima.index"), color: "text-red-600", bg: "bg-red-50" },
     { label: "Menunggu Paraf QC", value: props.stats.pendingQc, icon: IconChecklist, href: route("paraf.qc.index"), color: "text-violet-600", bg: "bg-violet-50" },
-    { label: "Menunggu Bu Afrida", value: props.stats.pendingAfrida, icon: IconFileCheck, href: route("persetujuan.manager.index"), color: "text-amber-600", bg: "bg-amber-50" },
-    { label: "Menunggu Pak Parinton", value: props.stats.pendingParinton, icon: IconUserCheck, href: route("persetujuan.manager.index"), color: "text-cyan-600", bg: "bg-cyan-50" },
+    { label: "Menunggu QC Manager", value: props.stats.pendingAfrida, icon: IconFileCheck, href: route("persetujuan.manager.index"), color: "text-amber-600", bg: "bg-amber-50" },
+    { label: "Menunggu Factory Manager", value: props.stats.pendingParinton, icon: IconUserCheck, href: route("persetujuan.manager.index"), color: "text-cyan-600", bg: "bg-cyan-50" },
     { label: "Selesai Hari Ini", value: props.stats.completedToday, icon: IconCircleCheck, href: route("formulirs.index"), color: "text-green-600", bg: "bg-green-50" },
     { label: "Notifikasi Belum Dibaca", value: props.stats.unreadNotifications, icon: IconBell, href: route("notifikasi.index"), color: "text-pink-600", bg: "bg-pink-50" },
 ];
@@ -80,6 +81,7 @@ const cards = [
                 <div v-if="recentSamples.length === 0" class="py-8 text-center text-sm italic text-muted-foreground">Belum ada aktivitas sampel.</div>
                 <div v-for="sample in recentSamples" :key="`${sample.code}-${sample.date}`" class="flex items-center justify-between rounded-xl border p-3">
                     <div>
+                        <p class="text-[9px] font-bold uppercase text-muted-foreground">{{ sample.factory ?? '-' }}</p>
                         <p class="text-xs font-black uppercase text-primary">{{ sample.code }}</p>
                         <p class="text-[10px] font-bold uppercase text-muted-foreground">{{ sample.customer }}</p>
                     </div>

@@ -44,6 +44,7 @@ defineOptions({ layout: AuthenticatedLayout });
 const props = defineProps<{
     sample: {
         id: number;
+        factory_id: number;
         kode_sample: string;
         diajukan_oleh: string;
         kepada: string;
@@ -51,11 +52,13 @@ const props = defineProps<{
         model: string;
         spesifikasi: string;
     };
+    factories: Array<{ id: number; code: string; name: string }>;
 }>();
 
 const showDeleteDialog = ref(false);
 
 const form = useForm({
+    factory_id: props.sample.factory_id,
     kode_sample: props.sample.kode_sample,
     diajukan_oleh: props.sample.diajukan_oleh,
     kepada: props.sample.kepada,
@@ -146,6 +149,14 @@ const deleteSample = () => {
 
                 <form @submit.prevent="submit">
                     <CardContent class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="grid gap-2">
+                            <Label for="factory_id">Pabrik</Label>
+                            <select id="factory_id" v-model="form.factory_id" class="h-11 rounded-md border border-input bg-background px-3">
+                                <option v-for="factory in factories" :key="factory.id" :value="factory.id">{{ factory.code }} — {{ factory.name }}</option>
+                            </select>
+                            <p v-if="form.errors.factory_id" class="text-xs text-destructive">{{ form.errors.factory_id }}</p>
+                            <p class="text-xs text-muted-foreground">Transfer hanya berlaku bila seluruh formulir masih Draft dan alurnya aman untuk pabrik tujuan.</p>
+                        </div>
                         <div class="grid gap-2">
                             <Label for="kode_sample">Kode Sample</Label>
                             <Input

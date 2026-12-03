@@ -181,6 +181,10 @@ const formatDate = (date: string | null) => {
             <Card class="border-none shadow-sm bg-muted/20 border-l-4" :class="isReceived ? 'border-l-primary' : 'border-l-orange-400'">
                 <CardContent class="p-4 grid grid-cols-2 md:grid-cols-4 gap-y-4 gap-x-6 text-[10px]">
                     <div class="space-y-0.5">
+                        <p class="text-muted-foreground font-bold uppercase text-[8px]">Pabrik</p>
+                        <p class="font-black text-primary text-xs">{{ formulir.factory.code }} — {{ formulir.factory.name }}</p>
+                    </div>
+                    <div class="space-y-0.5">
                         <p class="text-muted-foreground font-bold uppercase text-[8px]">Customer</p>
                         <p class="font-black text-slate-900 uppercase text-xs truncate">{{ formulir.sampel.customer ?? "INTERNAL" }}</p>
                     </div>

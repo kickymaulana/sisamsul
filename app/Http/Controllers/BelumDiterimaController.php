@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\DepartemenTerlibat;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
 
@@ -20,9 +21,15 @@ class BelumDiterimaController extends Controller
             ->where('formulirs.status', 'Proses')
             ->whereNull('departemen_terlibat.tanggal_diterima')
             ->when(! $isAdmin, function ($query) use ($request) {
-                $query->where('sub_departemen.departemen_id', $request->user()->departemen_id);
+                $query->whereExists(function ($membership) use ($request) {
+                    $membership->selectRaw('1')
+                        ->from('factory_user')
+                        ->whereColumn('factory_user.factory_id', 'departemen_terlibat.factory_id')
+                        ->whereColumn('factory_user.departemen_id', 'sub_departemen.departemen_id')
+                        ->where('factory_user.user_id', $request->user()->id);
+                });
             })
-            ->with(['formulir.sampel', 'sub_departemen.departemen'])
+            ->with(['formulir.sampel', 'formulir.factory:id,code,name', 'sub_departemen.departemen'])
             ->when($request->search, function ($query, $search) {
                 $query->where('samples.kode_sample', 'like', "%{$search}%");
             })

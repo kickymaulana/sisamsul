@@ -3,14 +3,18 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use App\Models\FactoryAccess;
 use App\Models\Formulir;
 
 class PdfController extends Controller
 {
     public function pdf(Formulir $formulir)
     {
+        FactoryAccess::authorize((int) $formulir->factory_id);
+
         // Eager loading semua relasi yang dibutuhkan template blade
         $formulir->load([
+            'factory:id,code,name',
             'sampel',
             'pemeriksa',
             'penyetuju',

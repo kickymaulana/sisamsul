@@ -42,6 +42,8 @@ const props = defineProps<{
         id: number;
         nama: string;
         urutan: number; // Tambahkan ini
+        factory_id: number | null;
+        can_manage: boolean;
         created_at: string;
         updated_at: string;
         departemen: {
@@ -115,6 +117,7 @@ const formatDate = (dateString: string) => {
                             class="w-full mt-6 flex flex-col sm:flex-row gap-2 justify-center"
                         >
                             <Button
+                                v-if="sub.can_manage"
                                 variant="outline"
                                 as-child
                                 class="w-full sm:w-auto"
@@ -129,7 +132,7 @@ const formatDate = (dateString: string) => {
                                 </Link>
                             </Button>
 
-                            <AlertDialog>
+                            <AlertDialog v-if="sub.can_manage">
                                 <AlertDialogTrigger as-child>
                                     <Button
                                         variant="destructive"
@@ -150,7 +153,8 @@ const formatDate = (dateString: string) => {
                                             sub departemen
                                             <strong>{{ sub.nama }}</strong
                                             >? Tindakan ini tidak dapat
-                                            dibatalkan.
+                                            dibatalkan. Subdepartemen yang memiliki riwayat formulir tidak dapat dihapus.
+                                            <span v-if="sub.factory_id === null">Data bersama: penghapusan berlaku untuk kedua pabrik.</span>
                                         </AlertDialogDescription>
                                     </AlertDialogHeader>
                                     <AlertDialogFooter>

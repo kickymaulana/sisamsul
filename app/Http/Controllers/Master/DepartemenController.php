@@ -3,8 +3,9 @@
 namespace App\Http\Controllers\Master;
 
 use App\Http\Controllers\Controller;
-use Illuminate\Http\Request;
 use App\Models\Departemen;
+use App\Models\FactoryAccess;
+use Illuminate\Http\Request;
 use Inertia\Inertia;
 
 class DepartemenController extends Controller
@@ -13,9 +14,10 @@ class DepartemenController extends Controller
     {
         $list_departemen = Departemen::query()
             // Mengambil kolom yang diperlukan
-            ->select('id', 'nama', 'created_at')
-            // Menghitung jumlah user di setiap departemen secara otomatis
-            ->withCount('users')
+            ->select('id', 'nama', 'factory_id', 'created_at')
+            ->withCount(['factoryUsers as users_count' => function ($query) {
+                $query->whereIn('factory_user.factory_id', FactoryAccess::ids());
+            }])
             // Logika pencarian
             ->when($request->search, function ($query, $search) {
                 $query->where('nama', 'like', "%{$search}%");
@@ -27,7 +29,7 @@ class DepartemenController extends Controller
 
         return Inertia::render('Master/Departemen/Index', [
             'list_departemen' => $list_departemen,
-            'filters' => $request->only(['search'])
+            'filters' => $request->only(['search']),
         ]);
     }
 
@@ -36,11 +38,10 @@ class DepartemenController extends Controller
         return Inertia::render('Master/Departemen/Create');
     }
 
-
     public function store(Request $request)
     {
         // 1. Validasi input
-        $request->validate([
+        $data = $request->validate([
             'nama' => 'required|string|max:255|unique:departemen,nama',
         ], [
             // Custom message agar lebih user-friendly
@@ -62,40 +63,46 @@ class DepartemenController extends Controller
 
     public function show(Departemen $departemen)
     {
-        $departemen->load(['users' => function($query) {
-        $query->select('id', 'name', 'username', 'email', 'departemen_id', 'whatsapp')
-              ->with('roles:id,name'); // Ambil id dan name saja dari roles
+        $departemen->load(['factoryUsers' => function ($query) {
+            $query->whereIn('factory_user.factory_id', FactoryAccess::ids())
+                ->select('users.id', 'users.name', 'users.username', 'users.email', 'users.departemen_id', 'users.whatsapp')
+                ->with('roles:id,name');
         }]);
 
         return Inertia::render('Master/Departemen/Show', [
             'departemen' => [
                 'id' => $departemen->id,
                 'nama' => $departemen->nama,
+                'factory_id' => $departemen->factory_id,
+                'can_manage' => $departemen->canManage(),
                 'created_at' => $departemen->created_at->format('Y-m-d H:i:s'),
                 'updated_at' => $departemen->updated_at->format('Y-m-d H:i:s'),
-                'users' => $departemen->users, // Daftar user di departemen ini
-            ]
+                'users' => $departemen->factoryUsers,
+            ],
         ]);
     }
 
     public function edit(Departemen $departemen)
     {
+        abort_unless($departemen->canManage(), 403);
+
         return Inertia::render('Master/Departemen/Edit', [
-            'departemen' => $departemen
+            'departemen' => $departemen,
         ]);
     }
 
-
     public function update(Request $request, Departemen $departemen)
     {
+        abort_unless($departemen->canManage(), 403);
+
         // 1. Validasi
-        $request->validate([
+        $data = $request->validate([
             // unique:nama_tabel,nama_kolom,id_yang_dikecualikan
             'nama' => [
                 'required',
                 'string',
                 'max:255',
-                'unique:departemen,nama,' . $departemen->id
+                'unique:departemen,nama,'.$departemen->id,
             ],
         ], [
             'nama.unique' => 'Nama departemen ini sudah digunakan.',
@@ -113,15 +120,12 @@ class DepartemenController extends Controller
             ->with('success', 'Nama departemen berhasil diperbarui.');
     }
 
-
     public function destroy(Departemen $departemen)
     {
-        // 1. Proteksi: Cek apakah masih ada user di departemen ini (Opsional tapi direkomendasikan)
-        // Jika kamu ingin mencegah penghapusan jika masih ada anggota:
-        if ($departemen->users()->count() > 0) {
+        abort_unless($departemen->canManage(), 403);
 
-
-            return back()->with('error', 'Departemen tidak bisa dihapus karena masih memiliki anggota.');
+        if ($departemen->isUsed()) {
+            return back()->with('error', 'Departemen tidak bisa dihapus karena sudah digunakan oleh subdepartemen atau anggota di salah satu pabrik.');
         }
 
         // 2. Hapus data
@@ -132,5 +136,4 @@ class DepartemenController extends Controller
             ->route('departemens.index')
             ->with('success', 'Departemen berhasil dihapus dari sistem.');
     }
-
 }

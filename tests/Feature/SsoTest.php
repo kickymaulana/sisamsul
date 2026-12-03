@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use App\Models\Departemen;
+use App\Models\Factory;
 use App\Models\SsoApplication;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -33,10 +34,13 @@ class SsoTest extends TestCase
 
     private function user(string $nik = '00123'): User
     {
-        return User::create([
+        $user = User::create([
             'name' => 'Pengguna Lama', 'username' => $nik, 'nik' => $nik,
             'email' => $nik.'@example.test', 'whatsapp' => '6281234567890', 'password' => 'password-lama',
         ]);
+        $user->factories()->attach(Factory::where('code', 'DALU1')->value('id'));
+
+        return $user;
     }
 
     private function identity(array $overrides = []): array
@@ -183,12 +187,15 @@ class SsoTest extends TestCase
         $admin = $this->user();
         $admin->assignRole(Role::create(['name' => 'admin', 'guard_name' => 'web']));
         Role::create(['name' => 'Operator', 'guard_name' => 'web']);
+        $factory = Factory::where('code', 'DALU1')->firstOrFail();
+        $this->actingAs($admin)->withSession(['factory_id' => $factory->id]);
+        $this->get('/master/sso-applications')->assertOk();
         $department = Departemen::create(['nama' => 'Produksi']);
         $application = SsoApplication::create($this->identityWithoutId('00555'));
         $url = '/master/sso-applications/'.$application->id.'/approve';
         $this->actingAs($admin)->get('/master/sso-applications')->assertOk();
-        $this->post($url, [])->assertSessionHasErrors(['nik', 'name', 'email', 'whatsapp', 'departemen_id', 'roles']);
-        $data = [...$application->only('nik', 'name', 'email'), 'whatsapp' => '6281234567891', 'departemen_id' => $department->id, 'roles' => ['Operator']];
+        $this->post($url, [])->assertSessionHasErrors(['nik', 'name', 'email', 'whatsapp', 'factory_id', 'departemen_id', 'roles']);
+        $data = [...$application->only('nik', 'name', 'email'), 'whatsapp' => '6281234567891', 'factory_id' => $factory->id, 'departemen_id' => $department->id, 'roles' => ['Operator']];
         $this->post($url, array_replace($data, ['nik' => $admin->nik, 'email' => $admin->email, 'roles' => ['unknown']]))
             ->assertSessionHasErrors(['nik', 'email', 'roles.0']);
         $this->assertDatabaseCount('users', 1);
@@ -197,6 +204,7 @@ class SsoTest extends TestCase
         $this->assertSame('00555', $created->username);
         $this->assertTrue($created->hasRole('Operator'));
         $this->assertSame($department->id, $created->departemen_id);
+        $this->assertDatabaseHas('factory_user', ['factory_id' => $factory->id, 'user_id' => $created->id, 'departemen_id' => $department->id]);
         $this->assertDatabaseCount('sso_applications', 0);
         $this->post($url, $data)->assertNotFound();
         $this->assertDatabaseCount('users', 2);

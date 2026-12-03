@@ -31,6 +31,7 @@ const props = defineProps<{
             id: number;
             formulir: {
                 id: number;
+                factory: { id: number; code: string; name: string };
                 size: string;
                 running_ke: number;
                 sampel: {
@@ -141,6 +142,7 @@ const cleanLabel = (label: string) => {
                             <TableRow
                                 class="bg-muted/50 text-[10px] uppercase whitespace-nowrap"
                             >
+                                <TableHead class="font-bold">Pabrik</TableHead>
                                 <TableHead class="font-bold"
                                     >Kode Sample</TableHead
                                 >
@@ -194,6 +196,9 @@ const cleanLabel = (label: string) => {
                                 :key="tugas.id"
                                 class="whitespace-nowrap hover:bg-muted/30 transition-colors"
                             >
+                                <TableCell>
+                                    <Badge variant="outline">{{ tugas.formulir.factory.code }}</Badge>
+                                </TableCell>
                                 <TableCell
                                     class="font-mono font-bold text-primary italic"
                                 >

@@ -171,6 +171,7 @@
             </td>
             <td class="title-box">Formulir Pembuatan Sample Customer</td>
             <td class="doc-info">
+                Pabrik: <strong>{{ $formulir->factory->name ?? '-' }}</strong><br>
                 No. Dok : <strong>MDDFM-QC37</strong><br>
                 Revisi : 02<br>
                 Tgl Efektif : {{ $formulir->created_at->format('d/m/Y') }}

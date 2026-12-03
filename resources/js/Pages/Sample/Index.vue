@@ -28,6 +28,7 @@ const props = defineProps<{
     list_samples: {
         data: Array<{
             id: number;
+            factory: { id: number; code: string; name: string };
             kode_sample: string;
             diajukan_oleh: string;
             customer: string;
@@ -118,6 +119,7 @@ const cleanLabel = (label: string) => {
                     <Table>
                         <TableHeader>
                             <TableRow class="bg-muted/50">
+                                <TableHead>Pabrik</TableHead>
                                 <TableHead class="w-[150px]"
                                     >Kode Sample</TableHead
                                 >
@@ -131,7 +133,7 @@ const cleanLabel = (label: string) => {
                         <TableBody>
                             <TableRow v-if="list_samples.data.length === 0">
                                 <TableCell
-                                    colspan="6"
+                                    colspan="7"
                                     class="h-24 text-center text-muted-foreground"
                                 >
                                     Data sample tidak ditemukan.
@@ -142,6 +144,9 @@ const cleanLabel = (label: string) => {
                                 v-for="sample in list_samples.data"
                                 :key="sample.id"
                             >
+                                <TableCell>
+                                    <Badge variant="outline">{{ sample.factory.code }}</Badge>
+                                </TableCell>
                                 <TableCell
                                     class="font-mono text-xs font-bold"
                                     >{{ sample.kode_sample }}</TableCell

@@ -9,10 +9,13 @@ import { IconArrowLeft, IconDeviceFloppy, IconLoader2 } from "@tabler/icons-vue"
 
 defineOptions({ layout: AuthenticatedLayout })
 
+const props = defineProps<{ departemens: Array<{ id: number; nama: string }> }>()
 const form = useForm({
     name: '',
     username: '',
+    whatsapp: '',
     email: '',
+    departemen_id: '',
     password: '',
     password_confirmation: '',
 })
@@ -62,6 +65,22 @@ const submit = () => {
                                 <Label for="email">Email</Label>
                                 <Input id="email" type="email" v-model="form.email" placeholder="email@contoh.com" />
                                 <p v-if="form.errors.email" class="text-sm text-destructive">{{ form.errors.email }}</p>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div class="grid gap-2">
+                                <Label for="whatsapp">WhatsApp</Label>
+                                <Input id="whatsapp" v-model="form.whatsapp" placeholder="628123456789" />
+                                <p v-if="form.errors.whatsapp" class="text-sm text-destructive">{{ form.errors.whatsapp }}</p>
+                            </div>
+                            <div class="grid gap-2">
+                                <Label for="departemen_id">Departemen</Label>
+                                <select id="departemen_id" v-model="form.departemen_id" required class="h-10 rounded-md border border-input bg-background px-3">
+                                    <option disabled value="">Pilih departemen</option>
+                                    <option v-for="departemen in props.departemens" :key="departemen.id" :value="departemen.id">{{ departemen.nama }}</option>
+                                </select>
+                                <p v-if="form.errors.departemen_id" class="text-sm text-destructive">{{ form.errors.departemen_id }}</p>
                             </div>
                         </div>
 

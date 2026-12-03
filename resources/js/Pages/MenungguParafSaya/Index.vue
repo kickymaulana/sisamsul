@@ -18,6 +18,7 @@ const props = defineProps<{
             qty: number | null;
             qc_user: { name: string } | null;
             formulir: {
+                factory: { id: number; code: string; name: string };
                 size: string;
                 qty_sampel_kirim: number;
                 running_ke: number;
@@ -91,6 +92,7 @@ const cleanLabel = (label: string) => {
                     <table class="w-full caption-bottom text-sm">
                         <thead class="bg-muted/50 text-[10px] uppercase">
                             <tr class="border-b">
+                                <th class="h-10 px-4 text-left font-bold">Pabrik</th>
                                 <th class="h-10 px-4 text-left font-bold">Kode Sample</th>
                                 <th class="h-10 px-4 text-left font-bold">Model</th>
                                 <th class="h-10 px-4 text-left font-bold">Customer</th>
@@ -108,6 +110,7 @@ const cleanLabel = (label: string) => {
                                 </td>
                             </tr>
                             <tr v-for="tugas in tugas_list.data" :key="tugas.id" class="border-b whitespace-nowrap hover:bg-muted/30">
+                                <td class="px-4 py-3"><Badge variant="outline">{{ tugas.formulir.factory.code }}</Badge></td>
                                 <td class="px-4 py-3 font-mono font-bold text-primary">{{ tugas.formulir.sampel.kode_sample }}</td>
                                 <td class="px-4 py-3">{{ tugas.formulir.sampel.model }}</td>
                                 <td class="px-4 py-3">{{ tugas.formulir.sampel.customer }}</td>

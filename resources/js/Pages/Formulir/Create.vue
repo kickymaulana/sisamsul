@@ -21,7 +21,12 @@ import {
 defineOptions({ layout: AuthenticatedLayout });
 
 const props = defineProps<{
-    list_samples: Array<{ id: number; kode_sample: string; customer: string }>;
+    list_samples: Array<{
+        id: number;
+        kode_sample: string;
+        customer: string;
+        factory: { id: number; code: string; name: string };
+    }>;
 }>();
 
 const form = useForm({
@@ -98,7 +103,7 @@ const submit = () => {
                                         :key="s.id"
                                         :value="s.id"
                                     >
-                                        {{ s.kode_sample }} - {{ s.customer }}
+                                        [{{ s.factory.code }}] {{ s.kode_sample }} - {{ s.customer }}
                                     </option>
                                 </select>
                                 <p

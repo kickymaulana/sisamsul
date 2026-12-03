@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Master;
 
 use App\Http\Controllers\Controller;
 use App\Models\Departemen;
+use App\Models\Factory;
 use App\Models\SsoApplication;
 use App\Models\User;
 use Illuminate\Database\UniqueConstraintViolationException;
@@ -21,21 +22,27 @@ class SsoApplicationController extends Controller
     {
         return Inertia::render('Master/Users/SsoApplications', [
             'applications' => SsoApplication::oldest()->paginate(10)->withQueryString(),
-            'departemens' => Departemen::select('id', 'nama')->orderBy('nama')->get(),
-            'roles' => Role::where('guard_name', 'web')->orderBy('name')->pluck('name'),
+            'departemens' => Departemen::select('id', 'nama', 'factory_id')->orderBy('nama')->get(),
+            'factories' => Factory::orderBy('code')->get(['id', 'code', 'name']),
+            'roles' => Role::where('guard_name', 'web')->where('name', '!=', 'admin')->orderBy('name')->pluck('name'),
         ]);
     }
 
     public function approve(Request $request, SsoApplication $application)
     {
+        $factoryId = $request->integer('factory_id');
+        $departmentRule = Rule::exists('departemen', 'id')->where(function ($query) use ($factoryId) {
+            $query->where('factory_id', $factoryId)->orWhereNull('factory_id');
+        });
         $data = $request->validate([
             'nik' => ['required', 'string', Rule::in([$application->nik]), Rule::unique('users', 'nik'), Rule::unique('users', 'username')],
             'name' => ['required', 'string', 'max:255'],
             'email' => ['required', 'string', 'lowercase', 'email', 'max:255', Rule::unique('users', 'email')],
             'whatsapp' => ['required', 'string', 'regex:/^628[0-9]{7,12}$/', Rule::unique('users', 'whatsapp')],
-            'departemen_id' => ['required', 'integer', Rule::exists('departemen', 'id')],
+            'factory_id' => ['required', 'integer', Rule::exists('factories', 'id')],
+            'departemen_id' => ['required', 'integer', $departmentRule],
             'roles' => ['required', 'array', 'min:1'],
-            'roles.*' => ['required', 'string', 'distinct', Rule::exists('roles', 'name')->where('guard_name', 'web')],
+            'roles.*' => ['required', 'string', 'distinct', Rule::notIn(['admin']), Rule::exists('roles', 'name')->where('guard_name', 'web')],
         ], [
             'required' => ':attribute wajib diisi.',
             'unique' => ':attribute sudah digunakan akun lain.',
@@ -61,6 +68,7 @@ class SsoApplicationController extends Controller
                     'departemen_id' => $data['departemen_id'],
                     'password' => Str::random(64),
                 ]);
+                $user->factories()->attach($data['factory_id'], ['departemen_id' => $data['departemen_id']]);
                 $user->syncRoles($data['roles']);
                 $pending->delete();
             });

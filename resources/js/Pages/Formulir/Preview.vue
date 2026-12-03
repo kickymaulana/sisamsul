@@ -123,6 +123,10 @@ const formatDateMinta = (dateString: string | null) => {
                             }}</span>
                         </div>
                         <div class="flex justify-between">
+                            <span class="w-24 text-slate-500 uppercase font-bold">Pabrik</span>:
+                            <span class="flex-1 font-black px-2">{{ formulir.factory.code }} — {{ formulir.factory.name }}</span>
+                        </div>
+                        <div class="flex justify-between">
                             <span
                                 class="w-24 text-slate-500 uppercase font-bold"
                                 >Customer</span

@@ -35,7 +35,6 @@ defineOptions({ layout: AuthenticatedLayout });
 const props = defineProps<{
     formulir: any;
     list_sub_departemen: Array<any>;
-    list_users: Array<any>;
 }>();
 
 // Objek Template (Pindahkan ke file terpisah jika terlalu panjang)
@@ -246,7 +245,7 @@ const submit = () => {
                     {{ formulir.sampel.customer }} | {{ formulir.running_ke }} |
                     {{ formulir.size }}
                     | {{ formulir.sampel.spesifikasi }} |
-                    {{ formulir.sampel.model }}
+                    {{ formulir.sampel.model }} | Pabrik {{ formulir.factory.code }} — {{ formulir.factory.name }}
                 </p>
             </div>
         </div>

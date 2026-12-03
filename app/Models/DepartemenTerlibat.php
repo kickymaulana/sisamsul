@@ -2,11 +2,11 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Attributes\Fillable;
+use Illuminate\Database\Eloquent\Attributes\Table;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasOneThrough;
-use Illuminate\Database\Eloquent\Attributes\Fillable;
-use Illuminate\Database\Eloquent\Attributes\Table;
 
 #[Table('departemen_terlibat')]
 #[Fillable([
@@ -19,10 +19,12 @@ use Illuminate\Database\Eloquent\Attributes\Table;
     'paraf_qc',
     'paraf_spv',
     'data_tambahan',
-    'item_pemeriksaan'
+    'item_pemeriksaan',
 ])]
 class DepartemenTerlibat extends Model
 {
+    use BelongsToFactory;
+
     /**
      * Casting untuk kolom date dan JSON.
      * Laravel 11/12/13 menggunakan method casts() untuk fleksibilitas lebih tinggi.

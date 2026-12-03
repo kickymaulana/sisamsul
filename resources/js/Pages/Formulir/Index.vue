@@ -31,6 +31,7 @@ const props = defineProps<{
     list_formulir: {
         data: Array<{
             id: number;
+            factory: { id: number; code: string; name: string };
             sampel: { kode_sample: string; customer: string, model: string };
             size: string;
             qty_sampel_kirim: number;
@@ -151,6 +152,7 @@ const cleanLabel = (label: string) => {
                         <TableHeader>
                             <TableRow class="bg-muted/50 hover:bg-muted/50">
                                 <TableHead class="w-[100px]">Status</TableHead>
+                                <TableHead>Pabrik</TableHead>
                                 <TableHead class="text-center">Fqc</TableHead>
                                 <TableHead class="text-center">Qc</TableHead>
                                 <TableHead>Kode Sample</TableHead>
@@ -164,7 +166,7 @@ const cleanLabel = (label: string) => {
                         <TableBody>
                             <TableRow v-if="list_formulir.data.length === 0">
                                 <TableCell
-                                    colspan="6"
+                                    colspan="10"
                                     class="h-24 text-center text-muted-foreground italic"
                                 >
                                     Tidak ada data formulir yang ditemukan.
@@ -183,6 +185,9 @@ const cleanLabel = (label: string) => {
                                     >
                                         {{ item.status }}
                                     </Badge>
+                                </TableCell>
+                                <TableCell>
+                                    <Badge variant="outline">{{ item.factory.code }}</Badge>
                                 </TableCell>
                                 <TableCell class="text-center">
                                     <div v-if="item.fqc_spv_checked" class="flex justify-center">

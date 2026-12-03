@@ -48,6 +48,8 @@ const props = defineProps<{
     departemen: {
         id: number;
         nama: string;
+        factory_id: number | null;
+        can_manage: boolean;
         created_at: string;
         updated_at: string;
         users: Array<{
@@ -120,7 +122,7 @@ const formatDate = (dateString: string) => {
                         </p>
 
                         <div class="w-full mt-6 flex flex-col gap-2">
-                            <Button class="w-full" variant="outline" as-child>
+                            <Button v-if="departemen.can_manage" class="w-full" variant="outline" as-child>
                                 <Link
                                     :href="
                                         route('departemens.edit', departemen.id)
@@ -131,7 +133,7 @@ const formatDate = (dateString: string) => {
                                 </Link>
                             </Button>
 
-                            <AlertDialog>
+                            <AlertDialog v-if="departemen.can_manage">
                                 <AlertDialogTrigger as-child>
                                     <Button
                                         variant="destructive"
@@ -153,9 +155,8 @@ const formatDate = (dateString: string) => {
                                             <strong>{{
                                                 departemen.nama
                                             }}</strong
-                                            >? User yang terkait mungkin akan
-                                            kehilangan referensi departemen
-                                            mereka.
+                                            >? Departemen yang sudah digunakan tidak dapat dihapus.
+                                            <span v-if="departemen.factory_id === null">Data bersama: penghapusan berlaku untuk kedua pabrik.</span>
                                         </AlertDialogDescription>
                                     </AlertDialogHeader>
                                     <AlertDialogFooter>

@@ -19,6 +19,7 @@
     </source>
     <php>
         <env name="APP_ENV" value="testing" force="true"/>
+        <env name="WHATSAPP_NOTIFIKASI" value="false" force="true"/>
         <env name="APP_URL" value="http://localhost" force="true"/>
         <env name="APP_CONFIG_CACHE" value="bootstrap/cache/sso-testing-config.php" force="true"/>
         <env name="APP_ROUTES_CACHE" value="bootstrap/cache/sso-testing-routes.php" force="true"/>

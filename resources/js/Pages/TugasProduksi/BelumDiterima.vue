@@ -15,6 +15,7 @@ const props = defineProps<{
         data: Array<{
             id: number;
             formulir: {
+                factory: { id: number; code: string; name: string };
                 size: string;
                 running_ke: number;
                 sampel: {
@@ -88,6 +89,7 @@ const cleanLabel = (label: string) => {
                             <tr class="border-b">
                                 <th v-if="is_admin" class="h-10 px-4 text-left font-bold">Departemen</th>
                                 <th class="h-10 px-4 text-left font-bold">Sub</th>
+                                <th class="h-10 px-4 text-left font-bold">Pabrik</th>
                                 <th class="h-10 px-4 text-left font-bold">Kode Sample</th>
                                 <th class="h-10 px-4 text-left font-bold">Customer</th>
                                 <th class="h-10 px-4 text-left font-bold">Model</th>
@@ -106,6 +108,7 @@ const cleanLabel = (label: string) => {
                             <tr v-for="tugas in tugas_list.data" :key="tugas.id" class="border-b whitespace-nowrap hover:bg-muted/30">
                                 <td v-if="is_admin" class="px-4 py-3 font-medium">{{ tugas.sub_departemen?.departemen?.nama }}</td>
                                 <td class="px-4 py-3"><Badge variant="outline" class="bg-orange-50 text-orange-700">{{ tugas.sub_departemen?.nama }}</Badge></td>
+                                <td class="px-4 py-3"><Badge variant="outline">{{ tugas.formulir.factory.code }}</Badge></td>
                                 <td class="px-4 py-3 font-mono font-bold italic text-primary">{{ tugas.formulir.sampel.kode_sample }}</td>
                                 <td class="px-4 py-3">{{ tugas.formulir.sampel.customer }}</td>
                                 <td class="px-4 py-3">{{ tugas.formulir.sampel.model }}</td>

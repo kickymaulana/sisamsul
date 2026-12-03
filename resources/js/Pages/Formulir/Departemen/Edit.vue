@@ -139,7 +139,7 @@ const parafQC = () => {
                     {{ formulir.sampel.customer }} | {{ formulir.running_ke }} |
                     {{ formulir.size }}
                     | {{ formulir.sampel.spesifikasi }} |
-                    {{ formulir.sampel.model }}
+                    {{ formulir.sampel.model }} | Pabrik {{ formulir.factory.code }} — {{ formulir.factory.name }}
                 </p>
             </div>
         </div>

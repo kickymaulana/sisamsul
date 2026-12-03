@@ -2,10 +2,9 @@
 
 namespace Database\Seeders;
 
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
+use Carbon\Carbon;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
-use Carbon\Carbon;
 
 class DepartemenSeeder extends Seeder
 {
@@ -24,7 +23,7 @@ class DepartemenSeeder extends Seeder
             ['id' => 7, 'nama' => 'OVEN'],
             ['id' => 8, 'nama' => 'ASAH / GRATING'],
             ['id' => 9, 'nama' => 'FQC'],
-            ['id' => 9, 'nama' => 'OFFICE QC'],
+            ['id' => 10, 'nama' => 'OFFICE QC'],
         ];
 
         foreach ($data as $item) {

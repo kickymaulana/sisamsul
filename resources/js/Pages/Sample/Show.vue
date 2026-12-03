@@ -37,6 +37,7 @@ defineOptions({ layout: AuthenticatedLayout });
 const props = defineProps<{
     sample: {
         id: number;
+        factory: { id: number; code: string; name: string };
         kode_sample: string;
         diajukan_oleh: string;
         kepada: string;
@@ -96,6 +97,7 @@ const formatDate = (dateString: string) => {
                         <p class="text-sm text-muted-foreground font-medium">
                             {{ sample.customer }}
                         </p>
+                        <span class="mt-2 rounded-md border px-2 py-1 text-xs font-semibold">{{ sample.factory.code }} — {{ sample.factory.name }}</span>
 
                         <div class="w-full mt-6 flex flex-col gap-2">
                             <Button class="w-full" variant="outline" as-child>
